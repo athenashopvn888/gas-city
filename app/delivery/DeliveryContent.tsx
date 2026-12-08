@@ -9,11 +9,10 @@ import menu from "./delivery-menu.json";
 import styles from "./delivery.module.css";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
+import { DELIVERY_STORE_ID, resolveDeliveryMenu, type DeliveryProduct, type DeliveryTier } from "../lib/deliveryMenu";
 
-type Tier = "SHREDS" | "Budget" | "BC Premium" | "CRAFTS" | "Exotics";
-type PriceOption = { key: string; label: string; price: number };
-type Offer = { kind: "prime_time" | "multi_ounce"; quantity?: number; price?: number; bonus?: string; perUnitPrice?: number; totalPrice?: number };
-type Product = { publicProductId: string; name: string; tier: Tier; category: string; strain: string; thc: string; effects: string[]; description: string | null; images: string[]; priceOptions: PriceOption[]; offers?: Offer[] };
+type Tier = DeliveryTier;
+type Product = DeliveryProduct;
 type Filter = "ALL" | Tier;
 
 const fallbackProducts = menu.products as Product[];
@@ -53,8 +52,8 @@ function ProductPricing({ product }: { product: Product }) {
   </div>;
 }
 
-export default function DeliveryContent() {
-  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+export default function DeliveryContent({ initialProducts }: { initialProducts?: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts && initialProducts.length > 0 ? initialProducts : fallbackProducts);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
@@ -75,10 +74,12 @@ export default function DeliveryContent() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("https://milestone-1-demo.vercel.app/api/catalog?store=GCC01", { signal: controller.signal })
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload) => {
-        if (Array.isArray(payload.products) && payload.products.length >= 50 && payload.products.every((product: Product) => product.publicProductId && product.tier && Array.isArray(product.images))) setProducts(payload.products);
+    fetch(`https://milestone-1-demo.vercel.app/api/catalog?store=${encodeURIComponent(DELIVERY_STORE_ID)}`, { signal: controller.signal })
+      .then(async (response) => {
+        let payload: unknown = null;
+        try { payload = await response.json(); } catch { payload = null; }
+        const decided = resolveDeliveryMenu<Product>({ status: response.status, data: payload, storeId: DELIVERY_STORE_ID, saved: null, snapshot: [] });
+        if (decided.source === "live") setProducts(decided.products);
       })
       .catch(() => {});
     return () => controller.abort();
