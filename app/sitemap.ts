@@ -142,6 +142,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
   ];
+  const vaporizerNoVaporArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/why-is-my-dry-herb-vaporizer-not-producing-vapor`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
 
   let fleetArticlePages: MetadataRoute.Sitemap = [];
   try {
@@ -159,5 +167,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...seoPages, ...packagingRecyclingArticle, ...storageAccessoriesArticle, ...vaporizerCleanArticle, ...redCongoleseArticle, ...nectarCollectorArticle, ...pipeScreenArticle, ...vaporizerPackArticle, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...seoPages, ...packagingRecyclingArticle, ...storageAccessoriesArticle, ...vaporizerCleanArticle, ...redCongoleseArticle, ...nectarCollectorArticle, ...pipeScreenArticle, ...vaporizerPackArticle, ...vaporizerNoVaporArticle, ...fleetArticlePages]);
 }
