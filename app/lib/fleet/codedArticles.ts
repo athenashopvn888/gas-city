@@ -6,6 +6,7 @@ import { ARTICLE_H1 as NECTAR_COLLECTOR_H1, ARTICLE_PATH as NECTAR_COLLECTOR_PAT
 import { ARTICLE_H1 as PIPE_SCREEN_H1, ARTICLE_PATH as PIPE_SCREEN_PATH } from "../../resources/do-you-need-a-screen-in-a-pipe/articleCopy.ts";
 import { ARTICLE_H1 as VAPORIZER_PACK_H1, ARTICLE_PATH as VAPORIZER_PACK_PATH } from "../../resources/how-to-pack-a-dry-herb-vaporizer/articleCopy.ts";
 import { ARTICLE_H1 as VAPORIZER_NO_VAPOR_H1, ARTICLE_PATH as VAPORIZER_NO_VAPOR_PATH } from "../../resources/why-is-my-dry-herb-vaporizer-not-producing-vapor/articleCopy.ts";
+import { ARTICLE_H1 as VAPORIZER_COLD_WEATHER_H1, ARTICLE_PATH as VAPORIZER_COLD_WEATHER_PATH } from "../../resources/dry-herb-vaporizer-cold-weather/articleCopy.ts";
 import { RESOURCE_PAGES } from "../../resources/resourceData.ts";
 import type { CodedArticleLink } from "./articles.ts";
 
@@ -56,6 +57,11 @@ export function codedArticleLinks(): CodedArticleLink[] {
       slug: VAPORIZER_NO_VAPOR_PATH.replace(/^\/resources\//, ""),
       title: VAPORIZER_NO_VAPOR_H1,
       href: VAPORIZER_NO_VAPOR_PATH,
+    },
+    {
+      slug: VAPORIZER_COLD_WEATHER_PATH.replace(/^\/resources\//, ""),
+      title: VAPORIZER_COLD_WEATHER_H1,
+      href: VAPORIZER_COLD_WEATHER_PATH,
     },
   ];
   const seen = new Set(fromResources.map((page) => page.slug));
