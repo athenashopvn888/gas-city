@@ -15,8 +15,7 @@ export default function Footer() {
             <div className={styles.brand}>GAS CITY CANNABIS</div>
             <p className={styles.desc}>
               Your Local Cannabis Dispensary At 985 O&apos;Connor Dr, East York. Visit
-              GAS CITY CANNABIS For Premium Flower, Edibles, Vapes &amp; More.
-              {STORE.hoursLabel}.
+              GAS CITY CANNABIS For Premium Flower, Edibles, Vapes &amp; More. {STORE.hoursLabel}.
             </p>
             <div className={styles.buttons}></div>
           </div>
