@@ -69,7 +69,7 @@ export function articleBodyUrl(slug: string, storeCode = FLEET_STORE_CODE): stri
 
 /**
  * Coded homepage banners. Copy and art match FleetAnnouncementBanner and the
- * category images in app/lib/corePromotionBanners.ts. Hours stay 11:00-03:00.
+ * category images in app/lib/corePromotionBanners.ts.
  */
 export const CODED_BANNERS: ResolvedBanner[] = [
   {
@@ -157,7 +157,7 @@ export const CODED_BANNERS: ResolvedBanner[] = [
   },
 ];
 
-/** Coded STORE_INFO. Hours are the store's 11:00-03:00 label, not an all-day claim. */
+/** Coded STORE_INFO. */
 export const CODED_NAP: Nap = {
   name: FULL_NAME_NAP.fullName,
   street: STORE.streetAddress,
@@ -182,10 +182,10 @@ export const CODED_NAP: Nap = {
 export const CODED_PAGES: Record<string, ResolvedPage> = {
   Home: {
     description:
-      "GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. Open daily 11:00 AM - 3:00 AM.",
+      `GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. ${STORE.hoursLabel}.`,
     metaTitle: "",
     metaDescription:
-      "GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. Open daily 11:00 AM - 3:00 AM.",
+      `GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. ${STORE.hoursLabel}.`,
   },
   Contact: {
     description:

@@ -7,6 +7,7 @@ import FleetSheetImage from "./components/FleetSheetImage";
 import { bannerMatchesCoded } from "./lib/fleet/resolve";
 
 import { FULL_NAME_NAP } from "./lib/fullNameNap";
+import { STORE } from "./lib/storeIdentity";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -92,7 +93,7 @@ const LOCAL_GUIDES_RAW = [
 const LOCAL_FAQS = [
   {
     q: "What are the hours for GAS CITY CANNABIS?",
-    a: "GAS CITY CANNABIS at 985 O'Connor Dr, East York is open daily from 11:00 AM to 3:00 AM. Walk in anytime — no appointment needed.",
+    a: "GAS CITY CANNABIS at 985 O'Connor Dr, East York is open 24 hours, seven days a week. Walk in anytime. No appointment is needed.",
   },
   {
     q: "What cannabis products do you carry?",
@@ -265,7 +266,7 @@ export default function HomePage() {
           <div className={styles.brandBlock}>
             <img src="/storeFavicon.webp" alt="GAS CITY CANNABIS Icon" style={{ height: "60px", width: "60px", objectFit: "contain", borderRadius: "8px", marginBottom: "8px" }} />
             <p className={styles.brandSub}>Premium Cannabis Dispensary</p>
-            <div className={styles.brandBadge}>Open Daily: 11:00 AM - 3:00 AM</div>
+            <div className={styles.brandBadge}>{STORE.hoursLabel}</div>
             <div className={styles.homeMenuActions} aria-label="Choose a Gas City menu">
               <Link href="/exotic" className={`${styles.homeMenuCta} ${styles.homeMenuPrimary}`}>STORE MENU</Link>
               <Link href="/delivery" className={`${styles.homeMenuCta} ${styles.homeDeliverySecondary}`}>Delivery</Link>
@@ -468,7 +469,7 @@ export default function HomePage() {
               <p className={styles.storeCardText}>
                 Open 7 Days a Week
                 <br />
-                <span className={styles.storeHighlight}>Open Daily: 11:00 AM - 3:00 AM</span>
+                <span className={styles.storeHighlight}>{STORE.hoursLabel}</span>
               </p>
             </div>
             <div className={styles.storeCard}>

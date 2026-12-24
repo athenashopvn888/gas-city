@@ -12,7 +12,7 @@ export const STRAIN_GUIDE_STORE = {
   "area": "East York",
   "near": "O'Connor Drive",
   "phone": "+1 (437) 466-0318",
-  "hours": "open daily from 11 AM to 3 AM",
+  "hours": "open 24 hours, seven days a week",
   "delivery": true,
   "menuHref": "/"
 } as const;

@@ -22,7 +22,7 @@ const metadata: Metadata = cigaretteSafeContent({
     template: "%s | GAS CITY CANNABIS",
   },
   description:
-    "GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. Open daily 11:00 AM - 3:00 AM.",
+    `GAS CITY CANNABIS is a cannabis dispensary on O'Connor Dr with adult 19+ store info and category browsing for flower, pre-rolls, vapes, edibles, concentrates, and accessories. ${STORE.hoursLabel}.`,
   keywords: [
     "cannabis dispensary East York",
     "weed store East York",
@@ -46,7 +46,7 @@ const metadata: Metadata = cigaretteSafeContent({
     siteName: "GAS CITY CANNABIS",
     title: HOME_DOC_TITLE,
     description:
-      "Browse flower tiers and cannabis categories at GAS CITY CANNABIS on O'Connor Dr in East York. Open daily 11:00 AM - 3:00 AM.",
+      `Browse flower tiers and cannabis categories at GAS CITY CANNABIS on O'Connor Dr in East York. ${STORE.hoursLabel}.`,
     images: [
       {
         url: "https://www.gascitycannabis.com/wp-content/uploads/2026/04/46Oi5.jpg",

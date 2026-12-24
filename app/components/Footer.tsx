@@ -3,6 +3,7 @@
 import Link from "next/link";
 import styles from "./Footer.module.css";
 import { useCigaretteState } from "./CigaretteStateProvider";
+import { STORE } from "../lib/storeIdentity";
 
 export default function Footer() {
   const showCigarettes = useCigaretteState().web;
@@ -15,7 +16,7 @@ export default function Footer() {
             <p className={styles.desc}>
               Your Local Cannabis Dispensary At 985 O&apos;Connor Dr, East York. Visit
               GAS CITY CANNABIS For Premium Flower, Edibles, Vapes &amp; More.
-              Open: Open Daily: 11:00 AM - 3:00 AM.
+              {STORE.hoursLabel}.
             </p>
             <div className={styles.buttons}></div>
           </div>
@@ -38,7 +39,7 @@ export default function Footer() {
             </div>
             <div className={styles.infoBlock}>
               <span className={styles.infoLabel}>Hours:</span>
-              <span className={styles.highlight}>Open Daily: 11:00 AM - 3:00 AM</span>
+              <span className={styles.highlight}>{STORE.hoursLabel}</span>
             </div>
           </div>
 
