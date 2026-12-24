@@ -64,8 +64,7 @@ test("a valid bundle is accepted and an empty manifest stays on coded content", 
   assert.equal(coded.mode, "coded");
   assert.equal(coded.manifest, "absent");
   assert.equal(coded.nap.street, CODED_NAP.street);
-  assert.equal(coded.nap.hours, "Open daily 11:00 AM - 3:00 AM");
-  assert.doesNotMatch(coded.nap.hours, /24/);
+  assert.equal(coded.nap.hours, "Open 24 hours, 7 days a week");
   assert.equal(coded.pages.Home.description, CODED_PAGES.Home.description);
 
   const { state: live, calls } = await acceptFixture();

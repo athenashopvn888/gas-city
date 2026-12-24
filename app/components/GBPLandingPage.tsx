@@ -2,6 +2,7 @@
 import Link from "next/link";
 import styles from "./GBPLandingPage.module.css";
 import { gbpLocation } from "../lib/gbp-location";
+import { STORE, storeSchema } from "../lib/storeIdentity";
 
 // Dictionary mapping category names to their respective paths
 const categoryLinks: { [key: string]: string } = {
@@ -29,7 +30,7 @@ type StoreSchemaMarkup = {
     addressCountry: string;
   };
   priceRange: string;
-  openingHours?: string[];
+  openingHoursSpecification: ReturnType<typeof storeSchema>["openingHoursSpecification"];
   geo?: {
     "@type": string;
     latitude: number;
@@ -59,13 +60,9 @@ export function GBPLandingPage() {
       "postalCode": gbpLocation.postalCode,
       "addressCountry": gbpLocation.country
     },
-    "priceRange": "$$"
+    "priceRange": "$$",
+    openingHoursSpecification: storeSchema().openingHoursSpecification,
   };
-
-  // Inject real opening hours and coordinates if they exist
-  if (gbpLocation.hours && gbpLocation.hours.length > 0) {
-    schemaMarkup.openingHours = gbpLocation.hours;
-  }
 
   if (gbpLocation.latitude && gbpLocation.longitude) {
     schemaMarkup.geo = {
@@ -162,14 +159,10 @@ export function GBPLandingPage() {
               <span className={styles.napLabel}>Website</span>
               <span><a href={`https://${gbpLocation.domain}/`} style={{ color: "inherit" }}>https://{gbpLocation.domain}/</a></span>
             </div>
-            {gbpLocation.hours && gbpLocation.hours.length > 0 && (
-              <div className={styles.napItem}>
-                <span className={styles.napLabel}>Store Hours</span>
-                {gbpLocation.hours.map((line) => (
-                  <span key={line} style={{ fontSize: "0.95rem" }}>{line}</span>
-                ))}
-              </div>
-            )}
+            <div className={styles.napItem}>
+              <span className={styles.napLabel}>Store Hours</span>
+              <span style={{ fontSize: "0.95rem" }}>{STORE.hoursLabel}</span>
+            </div>
             <div className={styles.napItem} style={{ marginTop: "10px" }}>
               <p className={styles.infoBlock} style={{ fontSize: "0.9rem", fontStyle: "italic", margin: 0 }}>
                 * {gbpLocation.parkingNote}.

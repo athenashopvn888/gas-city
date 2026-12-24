@@ -2,6 +2,7 @@ import { cigaretteSafeContent } from "../lib/siteConfig";
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { STORE } from "../lib/storeIdentity";
 import styles from "./faq.module.css";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ const FAQ_CATEGORIES_RAW = [
     title: "Location and Hours",
     faqs: [
       { q: "Where is Gas City Cannabis located?", a: "Gas City Cannabis is listed at 985 O'Connor Dr, East York, ON M4B 2T1. Use the store page for directions and contact options before visiting." },
-      { q: "What are the listed hours?", a: "Open Daily: 11:00 AM - 03:00 AM. Check the current store page or contact staff before visiting if timing matters." },
+      { q: "What are the listed hours?", a: `${STORE.hoursLabel}.` },
       { q: "What is the best way to plan the visit?", a: "Start with the store page, confirm directions and listed hours, then open the menu category that matches the visit." },
     ],
   },

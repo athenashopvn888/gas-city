@@ -9,6 +9,7 @@ import menu from "./delivery-menu.json";
 import styles from "./delivery.module.css";
 import NearMeFaq from "../components/NearMeFaq";
 import nearMeFaq from "../lib/nearMeFaq.json";
+import { STORE } from "../lib/storeIdentity";
 import { DELIVERY_STORE_ID, resolveDeliveryMenu, type DeliveryProduct, type DeliveryTier } from "../lib/deliveryMenu";
 
 type Tier = DeliveryTier;
@@ -134,7 +135,7 @@ export default function DeliveryContent({ initialProducts }: { initialProducts?:
       <form onSubmit={handleEmailSubmit}><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="your@email.com" required disabled={emailStatus === "loading"} /><button type="submit" disabled={emailStatus === "loading"}>{emailStatus === "loading" ? "Sending..." : "Notify Me"}</button></form>
       {emailStatus === "success" && <p role="status">You&apos;re on the delivery update list.</p>}
     </section>
-    <div className={styles.ctaSection}><p>Visit us in-store at <strong>985 O&apos;Connor Dr, East York</strong>. We are open daily <strong>11:00 AM - 03:00 AM</strong>.</p></div>
+    <div className={styles.ctaSection}><p>Visit us in-store at <strong>985 O&apos;Connor Dr, East York</strong>. {STORE.hoursLabel}.</p></div>
     {selected && <div className={styles.backdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}><section className={styles.drawer} role="dialog" aria-modal="true" aria-labelledby="product-title"><header><strong>Product details</strong><button type="button" onClick={() => setSelected(null)} aria-label="Close product details">×</button></header><div className={styles.drawerContent}>{selected.images.map((src, index) => <div className={styles.drawerImage} key={src}><Image src={src} alt={`${selected.name}${index ? ` alternate ${index + 1}` : ""}`} fill sizes="(max-width: 720px) 100vw, 420px" unoptimized /></div>)}<h2 id="product-title">{selected.name}</h2><p>{selected.description || "Ask the store for current product details."}</p>{selected.effects.length > 0 && <div className={styles.effects}>{selected.effects.map((effect) => <span key={effect}>{effect}</span>)}</div>}<ProductPricing product={selected} /></div></section></div>}
     <GasCityWebChat />
     <NearMeFaq id="delivery-near-me" q={nearMeFaq.delivery!.q} a={nearMeFaq.delivery!.a} />

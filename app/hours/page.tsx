@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { DAYS, STORE, storeSchema } from "../lib/storeIdentity";
 import styles from "./seo.module.css";
 
 const ORIGIN = "https://www.gascitycannabis.com";
 const PAGE_URL = `${ORIGIN}/hours`;
-const TITLE = "Gas City Cannabis Hours | Daily 11:00 AM – 3:00 AM at 985 O'Connor Dr";
-const DESCRIPTION = "Gas City Cannabis at 985 O'Connor Dr, East York, ON M4B 2T1: daily 11:00 am – 3:00 am. Day-by-day hours, phone +1 (437) 466-0318 and visit links. Adults 19+ with photo ID.";
+const TITLE = "Gas City Cannabis Hours | Open 24 Hours on O'Connor Dr";
+const DESCRIPTION = "Gas City Cannabis at 985 O'Connor Dr, East York, ON M4B 2T1 is open 24 hours, seven days a week. Find store hours, phone and directions. Adults 19+ with photo ID.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const FAQS = [
-  { q: "What are Gas City Cannabis's hours?", a: "Daily 11:00 AM – 3:00 AM. Day-by-day hours are listed on this page." },
+  { q: "What are Gas City Cannabis's hours?", a: `${STORE.hoursLabel}.` },
   { q: "Where is Gas City Cannabis?", a: "985 O'Connor Dr, East York, ON M4B 2T1. Call +1 (437) 466-0318." },
   { q: "Who can shop here?", a: "Adults 19+ with valid government-issued photo ID." },
 ] as const;
@@ -32,7 +33,7 @@ const jsonLd = {
       url: ORIGIN,
       telephone: "+14374660318",
       address: { "@type": "PostalAddress", streetAddress: "985 O'Connor Dr", addressLocality: "Toronto", addressRegion: "ON", postalCode: "M4B 2T1", addressCountry: "CA" },
-      openingHoursSpecification: [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "03:00"}],
+      openingHoursSpecification: storeSchema().openingHoursSpecification,
     },
     { "@type": "WebPage", "@id": `${PAGE_URL}#webpage`, url: PAGE_URL, name: TITLE, description: DESCRIPTION, about: { "@id": "https://www.gascitycannabis.com/#store" } },
     {
@@ -55,23 +56,22 @@ export default function HoursPage() {
         <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Store Hours</span></nav>
         <p className={styles.kicker}>Store hours · Adults 19+</p>
         <h1 className={styles.title}>Gas City Cannabis Hours</h1>
-        <p className={styles.lead}>Gas City Cannabis at 985 O&apos;Connor Dr in East York is daily 11:00 AM – 3:00 AM. These are the same hours published in this site&apos;s store details. Adults 19+ with government-issued photo ID.</p>
+        <p className={styles.lead}>Gas City Cannabis at 985 O&apos;Connor Dr in East York is open 24 hours, seven days a week. Adults 19+ with government-issued photo ID.</p>
         <div className={styles.card}>
           <p><strong>Gas City Cannabis</strong></p>
           <p>985 O&apos;Connor Dr, East York, ON M4B 2T1</p>
           <p>Phone: <a href="tel:+14374660318">+1 (437) 466-0318</a></p>
-          <p>Daily 11:00 AM – 3:00 AM</p>
+          <p>{STORE.hoursLabel}</p>
           <p><a href="https://www.google.com/maps/search/?api=1&query=985+O%27Connor+Dr%2C+East+York%2C+ON+M4B+2T1" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
         </div>
         <section className={styles.section}>
           <h2>Weekly hours</h2>
-          <div className={styles.weekRow}><span>Monday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Tuesday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Wednesday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Thursday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Friday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Saturday</span><strong>11:00 AM – 3:00 AM</strong></div>
-          <div className={styles.weekRow}><span>Sunday</span><strong>11:00 AM – 3:00 AM</strong></div>
+          {DAYS.map((day) => (
+            <div className={styles.weekRow} key={day}>
+              <span>{day}</span>
+              <strong>Open 24 hours</strong>
+            </div>
+          ))}
         </section>
         <section className={styles.section}>
           <h2>Plan your visit</h2>

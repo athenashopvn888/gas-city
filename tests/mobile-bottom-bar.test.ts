@@ -17,25 +17,14 @@ function daily(opens: string, closes: string, days: readonly string[] = WEEK): O
   return [{ dayOfWeek: days, opens, closes }];
 }
 
-test("Gas City hours are daily 11:00 a.m. to 3:00 a.m. in Toronto", () => {
-  assert.equal(STORE.opens, "11:00");
-  assert.equal(STORE.closes, "03:00");
-  assert.equal(STORE.hoursLabel, "Open daily 11:00 AM - 3:00 AM");
+test("Gas City website shows 24-hour walk-in hours throughout the week", () => {
+  assert.equal(STORE.opens, "00:00");
+  assert.equal(STORE.closes, "23:59");
+  assert.equal(STORE.hoursLabel, "Open 24 hours, 7 days a week");
 
-  const sundayEvening = storeHoursStatus(new Date("2026-10-25T22:00:00.000Z"));
-  assert.deepEqual(sundayEvening, { kind: "open", label: "Open now · until 3 a.m." });
-
-  const overnight = storeHoursStatus(new Date("2026-10-26T06:30:00.000Z"));
-  assert.deepEqual(overnight, { kind: "open", label: "Open now · until 3 a.m." });
-
-  const beforeOpen = storeHoursStatus(new Date("2026-10-26T12:00:00.000Z"));
-  assert.deepEqual(beforeOpen, { kind: "closed", label: "Closed · opens 11 a.m." });
-
-  const winterAfternoon = storeHoursStatus(new Date("2026-01-15T20:00:00.000Z"));
-  assert.deepEqual(winterAfternoon, { kind: "open", label: "Open now · until 3 a.m." });
-
-  const winterMorning = storeHoursStatus(new Date("2026-01-15T14:00:00.000Z"));
-  assert.deepEqual(winterMorning, { kind: "closed", label: "Closed · opens 11 a.m." });
+  for (const iso of ["2026-10-25T22:00:00Z", "2026-10-26T06:30:00Z", "2026-10-26T12:00:00Z", "2026-01-15T14:00:00Z"]) {
+    assert.deepEqual(storeHoursStatus(new Date(iso)), { kind: "always", label: "Open 24 hours" });
+  }
 });
 
 test("an all-day window reads as open 24 hours", () => {

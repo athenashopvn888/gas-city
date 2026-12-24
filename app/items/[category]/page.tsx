@@ -17,6 +17,7 @@ import {
   type ItemProduct,
 } from "../../lib/products";
 import { getWebMenuData } from "../../lib/webMenu";
+import { STORE } from "../../lib/storeIdentity";
 import styles from "./items.module.css";
 
 export const dynamic = "force-dynamic";
@@ -165,7 +166,7 @@ export default async function ItemsCategoryPage({
           <div className={styles.visitCta}>
             <h3 className={styles.visitTitle}>Visit GAS CITY CANNABIS</h3>
             <p className={styles.visitText}>
-              985 O&apos;Connor Dr, East York, ON M4B 2T1 · Open Daily: 10:00 AM - 03:00 AM
+              985 O&apos;Connor Dr, East York, ON M4B 2T1 · {STORE.hoursLabel}
             </p>
           </div>
         </div>

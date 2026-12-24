@@ -1,15 +1,6 @@
-import { STORE } from "./storeIdentity.ts";
+import { DAYS as WEEKDAYS, STORE_OPENING_HOURS } from "./storeIdentity.ts";
 
-/** Monday-first week, matching the store openingHoursSpecification. */
-const WEEKDAYS = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-] as const;
+export { STORE_OPENING_HOURS };
 
 const WEEK_MINUTES = 7 * 24 * 60;
 const DAY_MINUTES = 24 * 60;
@@ -24,15 +15,6 @@ export type StoreHoursStatus = {
   kind: "always" | "open" | "closed";
   label: string;
 };
-
-/** Same window the JSON-LD and hours page already read from STORE. */
-export const STORE_OPENING_HOURS: readonly OpeningHoursSpec[] = [
-  {
-    dayOfWeek: WEEKDAYS,
-    opens: STORE.opens,
-    closes: STORE.closes,
-  },
-];
 
 type Interval = { start: number; end: number };
 

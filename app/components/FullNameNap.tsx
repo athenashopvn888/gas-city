@@ -31,7 +31,6 @@ export default function FullNameNap() {
         mapsUrl: fleet.nap.mapsSearchUrl,
         phoneTel: fleet.nap.phoneTel.startsWith("tel:") ? fleet.nap.phoneTel : `tel:${fleet.nap.phoneTel}`,
         phoneDisplay: fleet.nap.phoneDisplay,
-        hours: fleet.nap.hours,
         neighbourhood: fleet.nap.area,
         intersection: fleet.nap.intersection,
         transit: FULL_NAME_NAP.transit,
@@ -67,7 +66,7 @@ export default function FullNameNap() {
           <p style={{ margin: "0 0 4px" }}>
             Phone: <a href={n.phoneTel} style={linkStyle}>{n.phoneDisplay}</a>
           </p>
-          <p style={{ margin: 0 }}>Hours: {n.hours}</p>
+          <p style={{ margin: 0 }}>Hours: {FULL_NAME_NAP.hours}</p>
           {n.neighbourhood ? (
             <div data-fullname-area="" style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.14)" }}>
               <p style={{ margin: "0 0 4px", fontWeight: 700, color: "#ffffff" }}>Cannabis Dispensary in {n.neighbourhood}</p>

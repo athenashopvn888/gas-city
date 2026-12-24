@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import styles from "./contact.module.css";
 import { CODED_PAGES } from "../lib/fleet/coded";
 import { getFleetContent } from "../lib/fleetContent";
+import { DAYS, STORE } from "../lib/storeIdentity";
 
 const metadata: Metadata = {
   title: "Contact Us — GAS CITY CANNABIS | 985 O'Connor Dr, East York",
@@ -79,17 +80,16 @@ export default function ContactPage() {
               <div className={styles.infoIcon}>🕒</div>
               <h2 className={styles.infoTitle}>Hours</h2>
               <div className={styles.hoursTable}>
-                <div className={styles.hoursRow}><span>Monday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Tuesday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Wednesday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Thursday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Friday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Saturday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
-                <div className={styles.hoursRow}><span>Sunday</span><span className={styles.hoursTime}>11:00 AM - 03:00 AM</span></div>
+                {DAYS.map((day) => (
+                  <div className={styles.hoursRow} key={day}>
+                    <span>{day}</span>
+                    <span className={styles.hoursTime}>Open 24 hours</span>
+                  </div>
+                ))}
               </div>
               <div className={styles.openBadge}>
                 <div className={styles.openDot} />
-                Open Daily: 11:00 AM - 03:00 AM
+                {STORE.hoursLabel}
               </div>
             </div>
 
