@@ -323,7 +323,7 @@ function FlowerCard({
             <div className={styles.detailMeta}>
               {hi?.thc && <span className={styles.detailThc}>{fmtTHC(hi.thc)}</span>}
               {hi?.price3g && <><span className={styles.detailSep}>·</span><span>3g <b>${hi.price3g.sale ?? hi.price3g.regular}</b></span></>}
-              {hi?.price5g && <><span className={styles.detailSep}>·</span><span>5g <b>${hi.price5g.sale ?? hi.price5g.regular}</b></span></>}
+              {hi?.price5g && <><span className={styles.detailSep}>·</span><span>{isTop3 ? "6g" : "5g"} <b>${hi.price5g.sale ?? hi.price5g.regular}</b></span></>}
               {hi?.price14g && <><span className={styles.detailSep}>·</span><span>14g <b>${hi.price14g.sale ?? hi.price14g.regular}</b></span></>}
             </div>
           </div>
@@ -763,8 +763,8 @@ export default function TVMenuPage() {
   const loadData = useCallback(async () => {
     try {
       const [fRes, iRes] = await Promise.all([
-        fetch("/api/tv-data?type=flowers"),
-        fetch("/api/tv-data?type=items"),
+        fetch("/api/tv-data?type=flowers", { cache: "no-store" }),
+        fetch("/api/tv-data?type=items", { cache: "no-store" }),
       ]);
       const fData: Flower[] = fRes.ok ? await fRes.json() : [];
       const iData: Item[] = iRes.ok ? await iRes.json() : [];
@@ -808,7 +808,7 @@ export default function TVMenuPage() {
       const hi: Record<string,number> = {};
       for (const t of TIERS) hi[t] = 0;
       hi["OZ"] = 0; hi["ADDONS"] = 0;
-      setHighlights(hi);
+      setHighlights(previous => ({ ...hi, ...previous }));
       setLastUpdate(formatBoardTime(new Date()) || "");
     } catch (err) { console.warn("[TV] Load failed:", err); }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -842,7 +842,7 @@ export default function TVMenuPage() {
       fitToScreen();
     });
     window.addEventListener("resize", fitToScreen);
-    const refresh = setInterval(loadData, 5*60*1000);
+    const refresh = setInterval(loadData, 60_000);
     return () => { window.cancelAnimationFrame(frame); window.removeEventListener("resize", fitToScreen); clearInterval(refresh); };
   }, [loadData, fitToScreen]);
 
