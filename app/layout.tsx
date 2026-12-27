@@ -5,7 +5,6 @@ import FleetContentProvider from "./components/FleetContentProvider";
 import FullNameNap from "./components/FullNameNap";
 import MobileBottomBar from "./components/MobileBottomBar";
 import PinnedNavClearance from "./components/PinnedNavClearance";
-import SixRedLeafTopBanner from "./components/SixRedLeafTopBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -186,7 +185,6 @@ export default async function RootLayout({
         <RefreshStoreMenu />
         <FleetContentProvider value={fleet.active ? { active: true, version: fleet.version, nap: fleet.nap, banners: fleet.banners } : undefined}>
           <CigaretteStateProvider value={{ ...cigarettes, web: SHOW_CIGARETTES ? cigarettes.web : false }}>
-            <SixRedLeafTopBanner />
             <Link className="deliveryAnnouncement" href="/delivery">
               NEW DELIVERY MENU IS HERE — CLICK TO EXPLORE
             </Link>

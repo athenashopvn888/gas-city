@@ -8,7 +8,7 @@
 /* -- CSS Variables -- */
 .deliveryAnnouncement {
   position: fixed;
-  top: var(--sixredleaf-top-offset, 0px);
+  top: 0;
   right: 0;
   left: 0;
   z-index: 1100;
@@ -30,7 +30,7 @@
 }
 
 body > .deliveryAnnouncement ~ * nav {
-  top: calc(var(--sixredleaf-top-offset, 0px) + var(--delivery-announcement-height)) !important;
+  top: var(--delivery-announcement-height) !important;
 }
 
 .deliveryAnnouncement:hover,
@@ -47,7 +47,6 @@ body > .deliveryAnnouncement ~ * nav {
 
 :root {
   --delivery-announcement-height: 42px;
-  --sixredleaf-top-offset: 0px;
   --mobile-action-bar-height: 0px;
   /* Core palette - clean white */
   --bg-primary: #ffffff;
@@ -136,19 +135,11 @@ body {
   padding-top: var(--delivery-announcement-height);
 }
 
-/* Sponsored top banner sits in normal flow above the fixed delivery bar. */
-body:has([data-sixredleaf-top-banner]) {
-  padding-top: 0;
-}
-
-:root:has([data-sixredleaf-top-banner]) {
-  --sixredleaf-top-offset: 100vw;
-}
-
-@media (min-width: 768px) {
-  :root:has([data-sixredleaf-top-banner]) {
-    --sixredleaf-top-offset: calc(min(100vw, 1440px) / 3);
-  }
+/* Page blocks after the sponsored banner no longer need the old fixed-nav top gap. */
+[data-sixredleaf-top-banner] + *:not([data-cigarette-seasonal-wrap]),
+[data-sixredleaf-top-banner] + [data-cigarette-seasonal-wrap] + * {
+  margin-top: 12px !important;
+  padding-top: 20px !important;
 }
 
 @media (max-width: 768px) {
