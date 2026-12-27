@@ -42,7 +42,8 @@ export default function PinnedNavClearance() {
           const barCs = bar ? window.getComputedStyle(bar) : null;
           const barBottom = bar && barCs && barCs.position === "fixed" && barCs.display !== "none" ? Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) : 0;
           const stickyTop = Number.parseFloat(navCs.top) || 0;
-          if (barBottom > stickyTop + 1 && barBottom < 160) nav.style.setProperty("top", `${barBottom}px`, "important");
+          const maxPinnedBarBottom = document.querySelector("[data-sixredleaf-top-banner]") ? 2400 : 160;
+          if (barBottom > stickyTop + 1 && barBottom < maxPinnedBarBottom) nav.style.setProperty("top", `${barBottom}px`, "important");
         }
         const el = firstContent();
         if (!el) return;

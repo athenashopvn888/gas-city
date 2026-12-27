@@ -1,0 +1,36 @@
+.banner {
+  display: block;
+  width: 100%;
+  margin: 0 0 var(--delivery-announcement-height, 42px);
+  background: #1a0606;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  background: #1a0606;
+}
+
+.frame picture,
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.banner:focus-visible {
+  outline: 3px solid #f5d76e;
+  outline-offset: -3px;
+}
+
+@media (min-width: 768px) {
+  .frame {
+    aspect-ratio: 1440 / 480;
+  }
+}
