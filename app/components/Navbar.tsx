@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { STORE } from "../lib/storeIdentity";
+import SixRedLeafTopBanner from "./SixRedLeafTopBanner";
 
 const ALL_LINKS: { href: string; label: string; featured?: boolean }[] = [
   { href: "/exotic", label: "Exotic" },
@@ -48,6 +49,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <nav className={styles.navbar} id="main-nav">
       <div className={styles.topBar}>
         <Link href="/" className={styles.logo} aria-label="GAS CITY CANNABIS" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none" }}>
@@ -99,5 +101,7 @@ export default function Navbar() {
         {canAdvance && <button type="button" className={styles.scrollAdvance} aria-label="Show more navigation links" aria-controls="store-menu-scrollbar" onClick={advanceScrollBar}><span aria-hidden="true">›</span></button>}
       </div>
     </nav>
+    <SixRedLeafTopBanner />
+    </>
   );
 }
