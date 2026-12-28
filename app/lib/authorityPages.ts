@@ -25,6 +25,11 @@ export const AUTHORITY_PAGES: Record<string, AuthorityPage> = {
     faqs: [
       { q: "Where can I check the cigarette selection?", a: "Use the current cigarette category before visiting because listings can change." },
       { q: "What ID is required?", a: "Adults 19+ need government-issued photo ID at the counter." },
+      { q: "Where is Gas City Cannabis on O'Connor Drive?", a: "Gas City Cannabis is at 985 O'Connor Dr, East York, ON, on the O'Connor Drive corridor. This is the 985 O'Connor storefront for East York walk-in and delivery visits." },
+      { q: "Is the O'Connor Drive counter open 24 hours?", a: "Yes. Gas City Cannabis at 985 O'Connor Dr in East York is open 24 hours, seven days a week. Adults 19+ can walk in with valid photo ID." },
+      { q: "How do I check live pack and carton prices?", a: "Pack and carton prices come from the live Gas City store menu. Use the product cards on this page or open the cigarette category for the current listed price." },
+      { q: "Can I walk in or order delivery for cigarette packs and cartons?", a: "Adults 19+ can walk in at 985 O'Connor Dr. East York delivery is available through the Gas City delivery page; confirm the current order details there before you check out." },
+      { q: "Does Gas City sell cigarette packs and cartons only?", a: "Yes. The cigarette shelf is packs and cartons only. Adults 19+ need valid photo ID, and live stock and pricing update from the store menu." },
     ],
   },
   vape: {
