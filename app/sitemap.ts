@@ -158,6 +158,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
   ];
+  const vaporizerTemperatureArticle: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE}/resources/dry-herb-vaporizer-temperature-guide`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+  ];
 
   let fleetArticlePages: MetadataRoute.Sitemap = [];
   try {
@@ -175,5 +183,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     fleetArticlePages = [];
   }
 
-  return withoutCigaretteUrls([...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...seoPages, ...packagingRecyclingArticle, ...storageAccessoriesArticle, ...vaporizerCleanArticle, ...redCongoleseArticle, ...nectarCollectorArticle, ...pipeScreenArticle, ...vaporizerPackArticle, ...vaporizerNoVaporArticle, ...vaporizerColdWeatherArticle, ...fleetArticlePages]);
+  return withoutCigaretteUrls([...deliveryGuidePages, ...strainGuidePages, ...staticPages, ...tierPages, ...itemPages, ...flowerPages, ...itemDetailPages, ...resourcePages, ...seoPages, ...packagingRecyclingArticle, ...storageAccessoriesArticle, ...vaporizerCleanArticle, ...redCongoleseArticle, ...nectarCollectorArticle, ...pipeScreenArticle, ...vaporizerPackArticle, ...vaporizerNoVaporArticle, ...vaporizerColdWeatherArticle, ...vaporizerTemperatureArticle, ...fleetArticlePages]);
 }
